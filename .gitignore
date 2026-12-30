@@ -1,0 +1,26 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Recorded episodes, build artifacts, and local device configs
+runs/
+g1_auto_grasp/runs/
+g1_onboard_tools/build/
+build/
+*.npy
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Never commit local Wi-Fi SSID, MAC addresses, or secrets
+leader_g1.json
+g1_auto_grasp/leader_g1.json
+.env
+*.pem
+*.key
+*askpass*
+*secret*

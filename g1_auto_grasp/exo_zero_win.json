@@ -1,0 +1,94 @@
+{
+  "port": "COM9",
+  "baudrate": 1000000,
+  "captured_utc": "2026-12-25T15:00:54Z",
+  "signs_flipped_20261226": true,
+  "samples": 10,
+  "max_spread_ticks": 1,
+  "joints": [
+    {
+      "id": 14,
+      "name": "left_shoulder_pitch",
+      "sign": -1,
+      "zero_tick": 3404
+    },
+    {
+      "id": 13,
+      "name": "left_shoulder_roll",
+      "sign": 1,
+      "zero_tick": 2995
+    },
+    {
+      "id": 12,
+      "name": "left_shoulder_yaw",
+      "sign": 1,
+      "zero_tick": 2982
+    },
+    {
+      "id": 11,
+      "name": "left_elbow",
+      "sign": -1,
+      "zero_tick": 2039
+    },
+    {
+      "id": 10,
+      "name": "left_wrist_roll",
+      "sign": -1,
+      "zero_tick": 1949
+    },
+    {
+      "id": 9,
+      "name": "left_wrist_pitch",
+      "sign": -1,
+      "zero_tick": 2007
+    },
+    {
+      "id": 8,
+      "name": "left_wrist_yaw",
+      "sign": -1,
+      "zero_tick": 2025
+    },
+    {
+      "id": 7,
+      "name": "right_shoulder_pitch",
+      "sign": 1,
+      "zero_tick": 3748
+    },
+    {
+      "id": 6,
+      "name": "right_shoulder_roll",
+      "sign": 1,
+      "zero_tick": 165
+    },
+    {
+      "id": 5,
+      "name": "right_shoulder_yaw",
+      "sign": 1,
+      "zero_tick": 3101
+    },
+    {
+      "id": 4,
+      "name": "right_elbow",
+      "sign": 1,
+      "zero_tick": 2030
+    },
+    {
+      "id": 3,
+      "name": "right_wrist_roll",
+      "sign": -1,
+      "zero_tick": 2077
+    },
+    {
+      "id": 2,
+      "name": "right_wrist_pitch",
+      "sign": 1,
+      "zero_tick": 2007
+    },
+    {
+      "id": 1,
+      "name": "right_wrist_yaw",
+      "sign": -1,
+      "zero_tick": 2027
+    }
+  ]
+}

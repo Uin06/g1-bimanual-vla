@@ -1,0 +1,26 @@
+# Example udev rules to pin Unitree G1 hand-back USB UVC cameras to stable names:
+#   /dev/cam_hand_left   (HM2131 color, 3.6 mm)
+#   /dev/cam_hand_right  (GW200, 2.9 mm 120 deg)
+#
+# IMPORTANT:
+#   Always keep ATTR{index}=="0" so udev only symlinks the V4L2 video capture node,
+#   NOT the companion metadata node (which also matches SUBSYSTEM=="video4linux").
+#
+# How to inspect your plugged-in camera attributes on Ubuntu / Jetson Orin NX:
+#   v4l2-ctl --list-devices
+#   udevadm info -a -n /dev/video6 | grep -E 'idVendor|idProduct|serial|KERNELS' | head -n 30
+#
+# Install on Ubuntu / PC2:
+#   sudo cp 99-wrist-cameras.rules.example /etc/udev/rules.d/99-wrist-cameras.rules
+#   # Edit idVendor / idProduct / serial (or physical USB port KERNELS) below first!
+#   sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=video4linux
+#   ls -l /dev/cam_hand_*
+
+# Option A: Match by USB VID/PID + unique serial number (preferred if cameras have distinct serials)
+# SUBSYSTEM=="video4linux", ATTR{index}=="0", ATTRS{idVendor}=="XXXX", ATTRS{idProduct}=="YYYY", ATTRS{serial}=="HM2131_SERIAL", SYMLINK+="cam_hand_left", MODE="0666"
+# SUBSYSTEM=="video4linux", ATTR{index}=="0", ATTRS{idVendor}=="AAAA", ATTRS{idProduct}=="BBBB", ATTRS{serial}=="GW200_SERIAL", SYMLINK+="cam_hand_right", MODE="0666"
+
+# Option B: Match by physical USB port path (use when identical USB cameras share no/duplicate serial)
+# Replace "1-2.3" / "1-2.4" with the exact KERNELS value from `udevadm info -a -n /dev/videoX`.
+# SUBSYSTEM=="video4linux", ATTR{index}=="0", KERNELS=="1-2.3", SYMLINK+="cam_hand_left", MODE="0666"
+# SUBSYSTEM=="video4linux", ATTR{index}=="0", KERNELS=="1-2.4", SYMLINK+="cam_hand_right", MODE="0666"

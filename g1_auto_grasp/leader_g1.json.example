@@ -1,0 +1,7 @@
+{
+  "leader_host": "192.168.137.164",
+  "leader_port": 18557,
+  "leader_eth0_mac": "XX:XX:XX:XX:XX:XX",
+  "leader_wlan0_mac": "XX:XX:XX:XX:XX:XX",
+  "hotspot_ssid": "YOUR_HOTSPOT_SSID"
+}
